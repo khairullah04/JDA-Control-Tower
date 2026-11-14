@@ -1,17 +1,20 @@
 # To do
 
 What is left for the TriCipta AI site and the JDA Control Tower, in the order it is best done.
-Last updated 2026-10-27. Tick a box (`[x]`) when it is done.
+Last updated 2026-11-14. Tick a box (`[x]`) when it is done.
 
 **Rule (owner, 2026-10-27):** every change, progress step or alteration is listed here: items ticked or
 added, and a dated line in the **Change log** at the bottom, in the same commit as the change.
+
+**Frozen (owner, 2026-11-14):** new work happens in `jda-control-tower-v2`. This repository gets urgent
+fixes only while it is the live site, and is archived (not deleted) once v2 has replaced it.
 
 Who does it: **You** (needs your accounts, a decision or real data) or **Claude** (code).
 
 ## 1. Get the latest work live (You)
 
-- [ ] Merge **batch 1**: <https://github.com/khairullah04/JDA-Control-Tower/pull/new/fix/batch-1-critical>
-- [ ] Then merge **batch 2**: <https://github.com/khairullah04/JDA-Control-Tower/pull/new/fix/batch-2-approval>
+- [x] Merge **batch 1**: <https://github.com/khairullah04/JDA-Control-Tower/pull/new/fix/batch-1-critical>
+- [x] Then merge **batch 2**: <https://github.com/khairullah04/JDA-Control-Tower/pull/new/fix/batch-2-approval>
 - [ ] Wait for the newest Vercel deployment to say **Ready**. Never redeploy an older row: Redeploy rebuilds that row's old code.
 
 ## 2. Firebase (You)
@@ -63,7 +66,10 @@ In Settings → Environment Variables (Production):
 - [ ] Fix JDA 3's feed, which lists "Project 2b" twice.
 - [ ] With the key in place: `cd server && node scripts/remove-jdas.mjs` (a dry run), then again with `--apply` to take JDA 4+ out of the database.
 
-## 6. Code: next batches (Claude, when you say "go")
+## 6. Code: next batches (not started here: frozen, see the top)
+
+These findings are handled in v2 instead, as each part is rebuilt there. Do one here only if it breaks the
+live site.
 
 Finding IDs refer to `reviews/REVIEW.md`.
 
@@ -101,10 +107,11 @@ Finding IDs refer to `reviews/REVIEW.md`.
 
 See `FUTURE_PLAN.md`. The current code stays as the reference; the new repo starts from it.
 
-- [x] Stack chosen and checked against official docs: Next.js + TypeScript, Postgres (PGlite now) + Drizzle, Auth.js (Entra ID later), adapters for every outside service.
-- [ ] You: download this repository as a zip and create the new repository.
+- [x] Stack chosen and checked against official docs: Next.js + TypeScript on Firebase (Firestore written only by the server, Firebase Auth), adapters for every outside service.
+- [x] You: create the new repository (`jda-control-tower-v2`).
 - [ ] You: ask IT and your manager about Power Automate Premium, Copilot Credits, Vercel Pro (or Azure), and whether finance data may live on outside clouds.
-- [ ] Claude: build steps 1–8 of `FUTURE_PLAN.md` in the new repository.
+- [ ] Claude: build steps 1–8 of `FUTURE_PLAN.md` in the new repository (progress is tracked in its own `TODO.md`).
+- [ ] You: archive this repository on GitHub (Settings → Archive) once v2 is the live site.
 
 ## Later (enhancements)
 
@@ -123,6 +130,7 @@ See `FUTURE_PLAN.md`. The current code stays as the reference; the new repo star
 
 Newest first. Each line: date, what changed, branch (merged into `main` or not yet).
 
+- 2026-11-14: Repository frozen: new work happens in `jda-control-tower-v2`; urgent fixes only here; notice in README.md; batches 1 and 2 ticked as merged (PRs #5 to #7). (`docs/freeze-v1`, not merged)
 - 2026-10-27: FUTURE_PLAN.md (the tech stack overhaul, checked against official docs) and its TODO section. (`fix/batch-2-approval`, not merged)
 
 - 2026-10-27: TODO.md tracking rule added; Change log started. (`fix/batch-2-approval`, not merged)

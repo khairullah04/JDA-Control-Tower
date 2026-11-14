@@ -1,5 +1,12 @@
 # TriCipta AI and the JDA Control Tower
 
+> **Frozen (2026-11-14).** New work happens in
+> [jda-control-tower-v2](https://github.com/khairullah04/jda-control-tower-v2) (Next.js + TypeScript on
+> Firebase). This repository gets urgent fixes only, while it is still the live site. It stays as the
+> working reference for the parts v2 hasn't rebuilt yet (the public site, the Master Pages, the Control
+> Tower progress pages, Drive and AI sync, the Microsoft List and emails). Don't delete it; archive it once
+> v2 has replaced it.
+
 A public site, a private one, and one server, in one repository.
 
 ```
