@@ -1,0 +1,133 @@
+/* GENERATED once from the previous system's web/control-tower/styles/ct-frame.css.
+   Do not edit: change ct-additions.css */
+/* The Control Tower's frame on every private page (components/ct-topbar.js): the top bar (title, JDA
+   tabs, the page's actions, View public site, the user menu), and on a JDA's pages the breadcrumb and
+   that JDA's own pages. */
+.ct-root .ct-topbar{flex-wrap:nowrap;gap:calc(18px * var(--space-scale))}
+.ct-root .ct-topbar .brand{flex:none}
+.ct-root .ct-top-left{flex:1;min-width:0;display:flex;align-items:center}
+.ct-root .ct-top-right{flex:none;display:flex;align-items:center;gap:calc(8px * var(--space-scale))}
+
+/* buttons (every Control Tower page) */
+.ct-root .ct-btn{display:inline-flex;align-items:center;justify-content:center;gap:calc(8px * var(--space-scale));min-height:44px;padding:0 calc(18px * var(--space-scale));border-radius:calc(12px * var(--space-scale));border:1px solid transparent;font:700 max(min(14px, 14px), calc(14px * var(--type-scale)))/1 var(--font);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s,box-shadow .15s,transform .15s}
+.ct-root .ct-btn svg{width:calc(17px * var(--space-scale));height:calc(17px * var(--space-scale))}
+.ct-root .ct-btn.primary{background:linear-gradient(135deg,var(--teal-600),var(--teal-800));color:#fff;box-shadow:0 4px 14px rgba(0,133,124,.3)}
+.ct-root .ct-btn.primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,133,124,.38)}
+.ct-root .ct-btn.primary:disabled{opacity:.7;cursor:wait;transform:none}
+.ct-root .ct-btn.ghost{background:#fff;border-color:var(--border);color:var(--teal-800)}
+.ct-root .ct-btn.ghost:hover{background:var(--teal-050);border-color:var(--teal-100)}
+.ct-root .ct-btn.small{min-height:40px;padding:0 calc(14px * var(--space-scale));font-size:max(min(13px, 14px), calc(13px * var(--type-scale)))}
+.ct-root .ct-btn:focus-visible,.ct-root .ct-info-btn:focus-visible,.ct-root .ct-more:focus-visible,.ct-root .ct-arrow:focus-visible{outline:3px solid var(--teal-500);outline-offset:2px}
+
+/* JDA tabs on the dark bar: links on a JDA's page, the landing page's own tablist there */
+.ct-root .ct-top-tabs,.ct-root .ct-topbar .ct-tabs{display:flex;gap:calc(4px * var(--space-scale));overflow-x:auto;scrollbar-width:none;padding:calc(4px * var(--space-scale));margin:0;border-radius:calc(999px * var(--space-scale));background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);box-shadow:none;position:static}
+.ct-root .ct-top-tabs a,.ct-root .ct-topbar .ct-tabs [role="tab"]{flex:none;display:inline-flex;align-items:center;gap:calc(8px * var(--space-scale));min-height:40px;padding:0 calc(16px * var(--space-scale));border-radius:calc(999px * var(--space-scale));border:0;background:transparent;color:#d4efec;font:700 max(min(14px, 14px), calc(14px * var(--type-scale)))/1 var(--font);text-decoration:none;cursor:pointer;box-shadow:none}
+.ct-root .ct-top-tabs a:hover,.ct-root .ct-topbar .ct-tabs [role="tab"]:hover{background:rgba(255,255,255,.12);color:#fff}
+.ct-root .ct-top-tabs a[aria-current],.ct-root .ct-topbar .ct-tabs [role="tab"][aria-selected="true"]{background:#fff;color:var(--teal-900);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ct-root .ct-topbar .ct-tabs [role="tab"] small{background:rgba(255,255,255,.16);color:#fff}
+.ct-root .ct-topbar .ct-tabs [role="tab"][aria-selected="true"] small{background:var(--teal-050);color:var(--teal-800)}
+.ct-root .ct-top-tabs a:focus-visible,.ct-root .ct-topbar .ct-tabs [role="tab"]:focus-visible,.ct-root .ct-top-right :focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* actions on the dark bar */
+.ct-root .ct-top-right .ct-btn{min-height:40px;padding:0 calc(14px * var(--space-scale));font-size:max(min(14px, 14px), calc(14px * var(--type-scale)))}
+.ct-root .ct-top-right .ct-btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.ct-root .ct-top-right .ct-btn.ghost:hover{background:rgba(255,255,255,.2)}
+.ct-root .ct-top-right .ct-btn.primary{background:#fff;color:var(--teal-900);border-color:#fff}
+
+.ct-root .ct-user-btn svg,.ct-root .ct-top-right .ct-btn svg{width:calc(18px * var(--space-scale));height:calc(18px * var(--space-scale));flex:none}
+.ct-root .ct-user{position:relative}
+.ct-root .ct-user-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.ct-root .ct-user-btn:hover{background:rgba(255,255,255,.2)}
+.ct-root .ct-user-menu{position:absolute;right:0;top:calc(100% + calc(8px * var(--space-scale)));z-index:130;min-width:calc(220px * var(--space-scale));display:grid;gap:calc(10px * var(--space-scale));padding:calc(14px * var(--space-scale));border-radius:calc(14px * var(--space-scale));background:#fff;color:var(--text);box-shadow:var(--elev-3);border:1px solid var(--border)}
+.ct-root .ct-user-menu[hidden]{display:none}
+.ct-root .ct-user-menu .whoami{color:var(--muted);font-size:max(min(14px, 14px), calc(14px * var(--type-scale)));white-space:normal}
+.ct-root .ct-user-menu .ct-btn{width:100%}
+
+/* on a narrow window: the tabs take a row of their own; on a phone, the labels go */
+@media (max-width:1180px){
+  .ct-root .ct-topbar{flex-wrap:wrap}
+  .ct-root .ct-top-left{order:3;flex-basis:100%}
+}
+@media (max-width:640px){
+  .ct-root .ct-top-right .ct-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .ct-root .ct-top-right{gap:calc(4px * var(--space-scale))}
+  .ct-root .ct-topbar .brand .mark,.ct-root .ct-topbar .brand h1{display:none}
+}
+
+/* a JDA's page: breadcrumb and its other pages */
+.ct-root .ct-jda-nav{display:grid;gap:calc(10px * var(--space-scale));margin:0 0 calc(18px * var(--space-scale))}
+.ct-root .ct-crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:calc(6px * var(--space-scale));margin:0;padding:0;font-size:max(min(14px, 14px), calc(14px * var(--type-scale)));color:var(--muted)}
+.ct-root .ct-crumbs li+li::before{content:'›';margin-right:calc(6px * var(--space-scale));color:var(--muted)}
+.ct-root .ct-crumbs a{color:var(--teal-700);font-weight:600;text-decoration:none}
+.ct-root .ct-crumbs a:hover{text-decoration:underline}
+.ct-root .ct-crumbs [aria-current]{color:var(--text);font-weight:600}
+.ct-root .ct-subnav{display:flex;gap:calc(4px * var(--space-scale));overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--border)}
+.ct-root .ct-subnav a{position:relative;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 calc(14px * var(--space-scale));color:var(--muted);font-weight:700;font-size:max(min(14px, 14px), calc(14px * var(--type-scale)));text-decoration:none}
+.ct-root .ct-subnav a:hover{color:var(--teal-800)}
+.ct-root .ct-subnav a[aria-current]{color:var(--teal-900)}
+.ct-root .ct-subnav a[aria-current]::after{content:'';position:absolute;inset:auto calc(10px * var(--space-scale)) 0;height:calc(3px * var(--space-scale));border-radius:calc(3px * var(--space-scale)) calc(3px * var(--space-scale)) 0 0;background:var(--teal-600)}
+.ct-root .ct-subnav a:last-child{margin-left:auto}
+.ct-root .ct-jda-nav .ct-top-tabs{background:var(--teal-050);border-color:var(--teal-100);justify-self:start}
+.ct-root .ct-jda-nav .ct-top-tabs a{color:var(--teal-800)}
+.ct-root .ct-jda-nav .ct-top-tabs a[aria-current]{background:var(--teal-700);color:#fff}
+
+/* the rings and headings that lead to a JDA's pages */
+.ct-root .ct-ring-link{display:block;border-radius:50%;color:inherit;text-decoration:none;transition:transform .15s}
+.ct-root .ct-ring-link:hover{transform:scale(1.04)}
+.ct-root .ct-head-link{color:inherit;text-decoration:none}
+.ct-root .ct-head-link:hover{text-decoration:underline}
+.ct-root .ct-arrows{display:flex;flex-wrap:wrap;gap:calc(6px * var(--space-scale)) calc(18px * var(--space-scale));margin:auto 0 0}
+
+/* the user menu is a white panel: its button and focus ring are dark there (not the bar's white) */
+.ct-root .ct-user-menu .ct-btn.ghost{background:#fff;border-color:var(--border);color:var(--teal-800)}
+.ct-root .ct-user-menu .ct-btn.ghost:hover{background:var(--teal-050)}
+.ct-root .ct-user-menu :focus-visible{outline-color:var(--teal-500)}
+/* JDA tabs on a light background (the Invoice Tracker's JDA page) */
+.ct-root .ct-jda-nav .ct-top-tabs a:focus-visible{outline:2px solid var(--teal-500);outline-offset:2px}
+.ct-root .ct-jda-nav .ct-top-tabs a:not([aria-current]){color:var(--teal-800)}
+
+/* the bar itself: the same deep teal as the sidebar, so text on it keeps its contrast */
+.ct-root .topbar{background:linear-gradient(180deg,var(--teal-800),var(--teal-900))}
+.ct-root .ct-top-tabs a:not([aria-current]),.ct-root .ct-topbar .ct-tabs [role="tab"]:not([aria-selected="true"]){color:#fff}
+.ct-root .ct-pending{display:inline-flex;align-items:center;min-height:40px}
+/* phones: the bar scrolls away with the page instead of covering a quarter of it */
+@media (max-width:640px){.ct-root .topbar{position:static}}
+.ct-root .ct-master-link{display:inline-block;margin-top:4px;font-size:14px;font-weight:600;color:var(--teal-700)}
+@media (max-width:640px){.ct-root .ct-top-right .ct-btn[aria-busy] span{position:static;width:auto;height:auto;overflow:visible;clip:auto}} /* "Syncing: …" stays readable */
+
+/* Edit public site in the bar; View public site as an icon beside it */
+
+/* Edit public site (site.html): the page chosen, shown live below its tabs */
+.ct-root .site-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--border);margin-bottom:10px}
+.ct-root .site-tabs [role="tab"]{position:relative;flex:none;min-height:44px;padding:0 16px;border:0;background:none;font:700 15px/1 var(--font);color:var(--muted);cursor:pointer}
+.ct-root .site-tabs [role="tab"]:hover{color:var(--teal-800)}
+.ct-root .site-tabs [role="tab"][aria-selected="true"]{color:var(--teal-900)}
+.ct-root .site-tabs [role="tab"][aria-selected="true"]::after{content:'';position:absolute;inset:auto 10px 0;height:3px;border-radius:3px 3px 0 0;background:var(--teal-600)}
+.ct-root .site-tabs [role="tab"]:focus-visible{outline:3px solid var(--teal-500);outline-offset:-3px}
+.ct-root .site-frame-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin:0 0 10px;font-size:14px;color:var(--muted)}
+.ct-root .site-frame-bar a{color:var(--teal-700);font-weight:600}
+.ct-root .site-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:480px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--elev-1)}
+.ct-root .site-editor{max-width:none}
+
+/* Tools: one menu for the page's actions, Edit public site and View public site */
+.ct-root .ct-drop{position:relative}
+.ct-root .ct-drop-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:130;min-width:240px;display:grid;gap:2px;padding:8px;border-radius:14px;background:#fff;color:var(--text);box-shadow:var(--elev-3);border:1px solid var(--border)}
+.ct-root .ct-drop-panel[hidden]{display:none}
+.ct-root .ct-tools-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 var(--font);cursor:pointer}
+.ct-root .ct-tools-btn:hover,.ct-root .ct-tools-btn[aria-expanded="true"]{background:rgba(255,255,255,.2)}
+.ct-root .ct-tools-btn svg{width:18px;height:18px;flex:none}
+.ct-root .ct-tools-btn svg:last-child{width:14px;height:14px;opacity:.8}
+.ct-root .ct-menu-item{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--teal-900);font:600 14px/1.2 var(--font);text-decoration:none;text-align:left;cursor:pointer;white-space:nowrap}
+.ct-root .ct-menu-item[hidden]{display:none}
+.ct-root .ct-menu-item:hover,.ct-root .ct-menu-item:focus-visible{background:var(--teal-050)}
+.ct-root .ct-menu-item:focus-visible{outline:2px solid var(--teal-500);outline-offset:-2px}
+.ct-root .ct-menu-item[aria-current]{background:var(--teal-050);box-shadow:inset 3px 0 0 var(--teal-600)}
+.ct-root .ct-menu-item:disabled{opacity:.55;cursor:wait}
+.ct-root .ct-menu-item svg{width:18px;height:18px;flex:none;color:var(--teal-700)}
+.ct-root .ct-menu-item span:not(.visually-hidden){position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important}
+.ct-root .ct-tools-status{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d4efec;font-size:14px}
+.ct-root .ct-tools-status:empty{display:none}
+@media (max-width:640px){.ct-root .ct-tools-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ct-root .ct-tools-status{max-width:120px}}
+
+/* text for screen readers only (the tracker has no rule of its own for it) */
+.ct-root .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

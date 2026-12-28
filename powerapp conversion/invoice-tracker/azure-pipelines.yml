@@ -1,0 +1,82 @@
+# Azure DevOps: on every push, all the checks and tests; on main, if they all pass, the app goes live.
+# Nothing in the checks touches the real Firebase project: they run on the "demo-test" emulators.
+#
+# Before the first run, fill in the two variables below (README.md, "Put it on Azure", step 6).
+trigger:
+  branches:
+    include: ["*"]
+pr:
+  branches:
+    include: ["*"]
+
+variables:
+  azureSubscription: "tricipta-ai-azure" # the service connection's name (Project settings -> Service connections)
+  webAppName: "tricipta-ai" # the App Service's name, as in <name>.azurewebsites.net
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - stage: Check
+    jobs:
+      - job: check
+        timeoutInMinutes: 40
+        steps:
+          - task: UseNode@1
+            inputs:
+              version: "24.x"
+          # the Firestore emulator runs on Java 21, which this machine image has
+          - script: |
+              echo "##vso[task.setvariable variable=JAVA_HOME]$(JAVA_HOME_21_X64)"
+              echo "##vso[task.prependpath]$(JAVA_HOME_21_X64)/bin"
+            displayName: Use Java 21
+          - script: npm ci
+            displayName: Install
+          - script: cp .env.example .env.local
+            displayName: Local settings (emulators only)
+          - script: npm run lint
+            displayName: Lint
+          - script: npm run typecheck
+            displayName: Types
+          - script: npm run format:check
+            displayName: Formatting
+          - script: npm test
+            displayName: Unit tests
+          - script: npm run test:emulator
+            displayName: Database tests
+          - script: npm run build
+            displayName: Build
+          - script: npx playwright install --with-deps chromium
+            displayName: Browser for the screen tests
+          - script: npm run test:e2e
+            displayName: Screen tests
+            env:
+              CI: "true"
+          - task: PublishPipelineArtifact@1 # what the browser saw, when a screen test fails
+            condition: failed()
+            inputs:
+              targetPath: test-results
+              artifact: playwright-traces
+
+  - stage: Deploy
+    dependsOn: Check
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - job: deploy
+        steps:
+          # Only the source is sent: App Service installs and builds it with its own settings (the real
+          # settings live in the App Service), then runs `npm run start`.
+          - task: ArchiveFiles@2
+            inputs:
+              rootFolderOrFile: $(Build.SourcesDirectory)
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: $(Build.ArtifactStagingDirectory)/app.zip
+          - task: AzureWebApp@1
+            inputs:
+              azureSubscription: $(azureSubscription)
+              appType: webAppLinux
+              appName: $(webAppName)
+              package: $(Build.ArtifactStagingDirectory)/app.zip
+              runtimeStack: "NODE|24-lts"
+              startUpCommand: npm run start

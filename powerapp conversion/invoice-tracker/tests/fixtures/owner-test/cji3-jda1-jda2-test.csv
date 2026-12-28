@@ -1,0 +1,10 @@
+WBS Element,CO Object Name,Cost Element,Cost element descr.,Name,Object Currency,Value in Obj. Crcy,Document Type,Fiscal Year,Period,Posting Date,Document Date,Recovery Indicator,User Name,Transaction Currency,Value TranCurr,Document Header Text,Val/COArea Crcy,Created on,Reference,Remarks,Forex Confidential - For PETRONAS Staff Only&1#
+C-26-0011-01,AA,52999900,Contract services,TriCipta AI - AA(AFED),MYR,"10,000.00",KR,2026,11,11/20/2026,11/03/2026,,AINA,MYR,"10,000.00",AFED Nov,"10,800.00",11/20/2026,TEST-J1-01,,
+C-26-0011-02,AB,52999900,Contract services,TriCipta AI - AB(BF),MYR,"2,777.78",KR,2026,11,11/20/2026,11/03/2026,,AINA,MYR,"2,777.78",BF Nov part 1,"3,000.00",11/20/2026,TEST-J1-02,,
+C-26-0011-02,AB,52999900,Contract services,TriCipta AI - AB(BF),MYR,"2,222.22",KR,2026,11,11/24/2026,11/03/2026,,AINA,MYR,"2,222.22",BF Nov part 2,"2,400.00",11/24/2026,TEST-J1-02,,
+C-26-0011-01,AA,52999900,Contract services,TriCipta AI - AA(AFED),MYR,"3,703.70",KR,2026,11,11/24/2026,11/03/2026,,AINA,MYR,"3,703.70",AFED dashboards part,"4,000.00",11/24/2026,TEST-J1-03,,
+C-26-0021-01,BA,52999900,Contract services,TriCipta AI - BA(BF),MYR,"20,000.00",KR,2026,11,11/25/2026,11/03/2026,,AINA,MYR,"20,000.00",BF basin model,"21,600.00",11/25/2026,TEST-J2-01,,
+C-26-0021-02,BB,52999900,Contract services,TriCipta AI - BB(AFED),MYR,"12,345.68",KR,2026,11,11/25/2026,11/03/2026,,AINA,MYR,"12,345.68",AFED surveillance,"13,333.33",11/25/2026,TEST-J2-02,,
+C-26-0021-02,BB,52999900,Contract services,TriCipta AI - BB(AFED),MYR,500.00,KR,2026,11,11/26/2026,11/03/2026,,AINA,MYR,500.00,Unknown reference,540.00,11/26/2026,TEST-X-99,,
+C-26-0021-02,BB,52999900,Contract services,TriCipta AI - BB(AFED),MYR,"9,000.00",KR,2026,11,11/26/2026,11/03/2026,,AINA,MYR,"9,000.00",Licences (wrong vendor),"9,720.00",11/26/2026,TEST-J2-03,,
+C-26-0021-01,BA,52999900,Contract services,TriCipta AI - BA(BF),USD,"1,000.00",KR,2026,11,11/27/2026,11/12/2026,,AINA,USD,"1,080.00",BF cloud credits,"4,806.00",11/27/2026,TEST-J2-05,,

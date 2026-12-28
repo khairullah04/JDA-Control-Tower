@@ -1,0 +1,46 @@
+/* Rules this app adds to the previous system's styles (the other files here are generated from them).
+   The old pages put their look on <body>; here it is on the .ct-root element, which is not the body. */
+.ct-root {
+  min-height: 100vh;
+  position: relative;
+}
+/* the old sidebar markup was one list; here each section is wrapped, and the wrapper takes no space */
+.ct-root .side-nav > div {
+  display: contents;
+}
+/* The bottom bar's links read as its buttons did */
+.ct-root footer:not(.site-footer) .editor-savebar-actions a {
+  color: var(--teal-700);
+  font-weight: 700;
+  text-decoration: underline;
+}
+/* Edit cards between the blocks of a page in edit mode */
+.ct-root .block .edit-card,
+.ct-root .screen > .edit-card {
+  margin-top: calc(18px * var(--space-scale));
+}
+.ct-root .update-item [data-slot="dialog-trigger"],
+.ct-root .update-item button {
+  margin-top: 6px;
+}
+/* A form's button (components/action-form.tsx) in the old teal look, whatever the button component adds */
+.ct-root button.save {
+  height: auto;
+  min-height: 40px;
+  padding: calc(11px * var(--space-scale)) calc(22px * var(--space-scale));
+  border-radius: calc(10px * var(--space-scale));
+  font-weight: 700;
+}
+/* The menu scrolls when it is taller than the window (owner, 2026-11-19: "I can't scroll the side tab"):
+   only the list of pages scrolls; the brand stays at the top and "View public site" at the bottom. In the
+   icon rail it is left as it was, so the names that show beside the icons are not cut off. */
+.ct-root:not(.side-collapsed) .sidebar > .side-nav:not(.side-foot) {
+  align-content: start; /* links keep their height at the top; they never stretch to fill the menu */
+  grid-auto-rows: max-content;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}

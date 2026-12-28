@@ -1,0 +1,24 @@
+.next/
+.next-check/
+node_modules/
+package-lock.json
+.emulator-data/
+test-results/
+playwright-report/
+
+# Made once from the previous system's styles: left exactly as they were made
+src/app/ct-styles/tokens.css
+src/app/ct-styles/report.css
+src/app/ct-styles/sidebar.css
+src/app/ct-styles/frame.css
+src/app/ct-styles/control-tower.css
+src/app/site-styles/tokens.css
+src/app/site-styles/site.css
+src/app/site-styles/sidebar.css
+src/app/site-styles/landing.css
+src/app/jda-styles/for3nsiq.css
+
+# Data files: kept exactly as written (weekly Markdown templates, test files, JDA 3's starting pages)
+public/templates/
+tests/fixtures/
+content/site/pages/
