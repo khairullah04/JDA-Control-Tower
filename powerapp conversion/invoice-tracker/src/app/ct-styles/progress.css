@@ -1,0 +1,422 @@
+/* The progress pages for every JDA (owner, 2026-12-08, after reviewing JDA 3's dashboard): the snapshot
+   (actual against planned, the gap and its status), the project rows with a planned marker, the tables of
+   concerns, action items, next week's focus and delayed tasks, and a print layout for meetings.
+   Our own colours (tokens.css), which pass the contrast checks; text is at least 12px. */
+
+/* ---- status pill: the worked-out status, always with its word ---- */
+.ct-root .st-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ct-root .st-pill.ahead,
+.ct-root .st-pill.ontrack {
+  background: var(--green-tint);
+  color: var(--green);
+}
+.ct-root .st-pill.atrisk {
+  background: var(--amber-tint);
+  color: var(--amber);
+}
+.ct-root .st-pill.behind {
+  background: var(--red-tint);
+  color: var(--red);
+}
+.ct-root .st-pill.none {
+  background: var(--idle-tint);
+  color: var(--muted);
+}
+.ct-root .st-hand {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---- snapshot ---- */
+.ct-root .snap {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+.ct-root .snap-panel {
+  background: linear-gradient(165deg, var(--teal-900), #012724);
+  color: #fff;
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: var(--elev-2);
+}
+.ct-root .snap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.ct-root .snap-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #cfeeea;
+}
+.ct-root .snap-actual {
+  font-family: var(--mono);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--teal-400);
+  margin-top: 10px;
+}
+.ct-root .snap-cap {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #bfe6e2;
+  margin-top: 4px;
+}
+.ct-root .snap-planned {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.ct-root .snap-bar {
+  position: relative;
+  height: 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  margin-top: 14px;
+}
+.ct-root .snap-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 8px;
+  background: var(--teal-400);
+}
+.ct-root .snap-mark {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.ct-root .snap-gap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.ct-root .snap-gap b {
+  font-family: var(--mono);
+  font-size: 22px;
+  color: #f0b25a;
+}
+.ct-root .snap-gap b.ahead {
+  color: var(--teal-400);
+}
+.ct-root .snap-gap span {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #cfeeea;
+  line-height: 1.3;
+}
+.ct-root .snap-note {
+  font-size: 12px;
+  color: #bfe6e2;
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+/* ---- project rows: actual fill, a marker where the plan says it should be ---- */
+.ct-root .rows {
+  background: linear-gradient(165deg, var(--teal-900), #012724);
+  color: #fff;
+  border-radius: 16px;
+  padding: 14px 20px;
+  box-shadow: var(--elev-2);
+}
+.ct-root .rows-head {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr 150px;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #bfe6e2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 6px;
+}
+.ct-root .rows-head span:last-child {
+  text-align: right;
+}
+.ct-root a.row {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr 150px;
+  gap: 14px;
+  align-items: center;
+  padding: 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+.ct-root a.row:hover,
+.ct-root a.row:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+.ct-root .row-name {
+  font-size: 13px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-root .row-name small {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #bfe6e2;
+  white-space: normal;
+}
+.ct-root .row-track {
+  position: relative;
+  height: 11px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.ct-root .row-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+  background: var(--teal-400);
+}
+.ct-root .row-mark {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+}
+.ct-root .row-nums {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ct-root .row-nums .a {
+  color: var(--teal-400);
+  font-weight: 700;
+}
+.ct-root .row-nums .d {
+  display: block;
+  font-size: 12px;
+  color: #f0b25a;
+}
+.ct-root .row-nums .d.ahead {
+  color: var(--teal-400);
+}
+.ct-root .rows-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  color: #cfeeea;
+}
+.ct-root .rows-legend i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.ct-root .rows-legend .sw {
+  width: 20px;
+  height: 8px;
+  border-radius: 5px;
+  background: var(--teal-400);
+}
+.ct-root .rows-legend .mk {
+  width: 2px;
+  height: 12px;
+  background: #fff;
+}
+
+/* ---- banners ---- */
+.ct-root .ct-banner {
+  margin: 14px 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  background: var(--idle-tint);
+}
+.ct-root .ct-banner.warn {
+  background: var(--amber-tint);
+  border-color: rgba(138, 90, 18, 0.35);
+  color: #5b3b0b;
+}
+
+/* ---- tables: concerns, action items, focus, delayed tasks, the JDAs compared ---- */
+.ct-root .pt-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--glass-brd);
+  border-radius: 14px;
+  background: #fff;
+}
+.ct-root table.pt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.ct-root table.pt th {
+  background: var(--teal-050);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 9px 12px;
+  white-space: nowrap;
+}
+.ct-root table.pt td {
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+.ct-root table.pt td.num,
+.ct-root table.pt th.num {
+  text-align: right;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+.ct-root table.pt tr.late td {
+  color: var(--red);
+}
+.ct-root table.pt tr.closed td {
+  color: var(--muted);
+}
+.ct-root table.pt .late-word {
+  font-weight: 700;
+}
+.ct-root table.pt td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ct-root .pt-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+  .ct-root .snap {
+    grid-template-columns: 1fr;
+  }
+  .ct-root .rows-head,
+  .ct-root a.row {
+    grid-template-columns: 96px 1fr 110px;
+    gap: 10px;
+  }
+}
+
+/* ---- print: for management meetings (owner, 2026-12-08: inside the company only) ---- */
+@media print {
+  .ct-root .sidebar,
+  .ct-root .topbar,
+  .ct-root footer,
+  .ct-root .ct-subnav,
+  .ct-root .edit-card,
+  .ct-root .no-print {
+    display: none !important;
+  }
+  .ct-root .snap-panel,
+  .ct-root .rows,
+  .ct-root .st-pill {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .ct-root .block,
+  .ct-root .snap,
+  .ct-root .pt-wrap {
+    break-inside: avoid;
+  }
+  .ct-root .print-head {
+    display: block !important;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+}
+.ct-root .print-head {
+  display: none;
+}
+
+/* ---- Update from Excel: downloads, what is wrong in a workbook ---- */
+.ct-root .ct-banner.bad {
+  background: var(--red-tint);
+  border-color: rgba(160, 30, 30, 0.35);
+  color: #6b1010;
+}
+.ct-root .issue-list {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.ct-root .issue-list li {
+  margin: 2px 0;
+}
+.ct-root .dl-list {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.ct-root .dl-list a {
+  color: var(--teal-700);
+  text-decoration: underline;
+}
+
+/* ---- S-curve: the stretch of time shown (owner, 2026-12-09) ---- */
+.ct-root .scurve-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+.ct-root .scurve-ranges button {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--teal-900, #0b3b39);
+  font: 600 13px/1.4 var(--font);
+  cursor: pointer;
+}
+.ct-root .scurve-ranges button[aria-pressed="true"] {
+  background: var(--teal-700);
+  border-color: var(--teal-700);
+  color: #fff;
+}
+.ct-root .scurve-ranges button:focus-visible {
+  outline: 2px solid var(--teal-500);
+  outline-offset: 2px;
+}
+@media print {
+  .ct-root .scurve-ranges button:not([aria-pressed="true"]) {
+    display: none;
+  }
+}
